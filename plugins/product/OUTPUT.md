@@ -19,6 +19,16 @@ product 명령이 남기는 결과물과, 결과물끼리 무엇을 읽는지 �
   _humanize/                # {파일 이름}.before 가 윤문 전 원문. 윤문 도구의 작업 파일도 여기 모인다
 ```
 
+`/product:as-is` 는 기능 폴더가 아니라 조사 폴더에 쓰고, 마스터가 허가하면 도메인 문서를 쓴다. 뒤 단계 명령은 이 문서를 읽지 않는다. 모양은 `references/as-is.md` 에 있다.
+
+```text
+{product 폴더}/as-is/{yymmdd}_{as_is_summary}/
+  requirements.md          # /product:as-is. 지금 동작을 요구사항 문서 형식으로
+  domain-proposal.md       # 도메인 문서에 더할 제안. 윤문한 뒤 마스터에게 보여 준다
+  _humanize/
+{product 폴더}/domains/{domain}.md   # /product:as-is 가 마스터의 허가를 받아 쓴다. 더하는 문장은 제안 단계에서 윤문을 거친다
+```
+
 `/product:quick` 도 새 기능 폴더를 만들고 `requirements.md` 를 쓴다. 「참여자」 같은 해당 없는 절이 빠지고, 맨 뒤에 「설계」 절이 있다. 뒤 단계 명령은 draft 의 문서처럼 이 파일을 읽는다.
 
 features/, scenarios.md, kickstart.md, brief.md 를 뺀 마크다운 결과물은 다 쓴 뒤 윤문을 거친다. 언제 거치고 무엇을 지키는지는 [[polish-keeps-content]] 에, 어떤 도구로 하는지는 [[polish-tool]] 에 있다.

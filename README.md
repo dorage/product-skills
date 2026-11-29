@@ -20,7 +20,7 @@
 - 내 모든 리포에서 쓰기: 위 명령 그대로. 이미 마켓플레이스를 등록했으면 `/plugin install product@product-skills`
 - 이 리포에서만 쓰기: `claude plugin install product@product-skills --scope project`. 리포의 `.claude/settings.json` 에 기록되어 같은 리포를 쓰는 팀원에게도 켜진다
 
-플러그인을 나눠 두는 이유는 상시 비용이다. 설치된 스킬의 설명은 모든 세션에 항상 들어간다. product 스킬 10개만으로 세션마다 약 3,270 토큰이다(`claude plugin details product@product-skills`). 쓰지 않는 역할의 스킬까지 설치하면 그만큼 모든 세션이 무거워진다.
+플러그인을 나눠 두는 이유는 상시 비용이다. 설치된 스킬의 설명은 모든 세션에 항상 들어간다. product 스킬 10개만으로 세션마다 약 3,270 토큰이었다(0.14.4 기준, `claude plugin details product@product-skills`). 쓰지 않는 역할의 스킬까지 설치하면 그만큼 모든 세션이 무거워진다.
 
 ## 최신으로 올리기
 

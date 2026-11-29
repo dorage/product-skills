@@ -6,7 +6,7 @@
 
 ## 대상과 때
 
-- 대상: `requirements.md`·`design.md`·`flow.md`·`tasks.md`
+- 대상: `requirements.md`·`design.md`·`flow.md`·`tasks.md`, `product:as-is` 의 `domain-proposal.md`
 - 거치지 않는 것
     - `brief.md`: 입력의 문장을 한 글자도 바꾸지 않는 사본이다. `product:brief` 는 원본 `requirements.md` 가 윤문을 거치지 않았을 때 원본을 윤문한 뒤 쓴다 (`references/brief-format.md` 「내용은 바꾸지 않는다」)
     - `features/*.feature`·`scenarios.md`: Gherkin 키워드와 단계 문장이 깨진다
