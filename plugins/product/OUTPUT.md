@@ -24,8 +24,9 @@ product 명령이 남기는 결과물과, 결과물끼리 무엇을 읽는지 �
 ```text
 {product 폴더}/as-is/{yymmdd}_{as_is_summary}/
   requirements.md          # /product:as-is. 지금 동작을 요구사항 문서 형식으로
+  domain-proposal.md       # 도메인 문서에 더할 제안. 윤문한 뒤 마스터에게 보여 준다
   _humanize/
-{product 폴더}/domains/{domain}.md   # /product:as-is 가 마스터의 허가를 받아 쓴다. 윤문을 거치지 않는다
+{product 폴더}/domains/{domain}.md   # /product:as-is 가 마스터의 허가를 받아 쓴다. 더하는 문장은 제안 단계에서 윤문을 거친다
 ```
 
 `/product:quick` 도 새 기능 폴더를 만들고 `requirements.md` 를 쓴다. 「참여자」 같은 해당 없는 절이 빠지고, 맨 뒤에 「설계」 절이 있다. 뒤 단계 명령은 draft 의 문서처럼 이 파일을 읽는다.
