@@ -18,6 +18,7 @@ flowchart LR
     quick -. 설계가 클 때 .-> design
     draft --> design["/product:design"]
     draft --> flow["/product:flow"]
+    flow -- 「완성」 --> wire["/product:wireframe"]
     draft --> brief["/product:brief"]
     draft -. 설계 전 .-> bddp["/product:bdd<br/>scenarios.md"]
     design -- 「완성」 --> task["/product:task"]
@@ -49,6 +50,9 @@ flowchart LR
 - 화면이 바뀌는 기능일 때: 요구사항 문서가 생긴 뒤, pug-frame 와이어프레임을 그리기 전에 `/product:flow {폴더}`
     - 흐름도와 화면 표로 어느 화면에 무엇이 끼어드는지 먼저 맞춘다. design.md 가 없어도 쓸 수 있다
     - 이미 그린 와이어프레임이 있으면 경로를 함께 넘긴다. 고칠 행 목록이 생긴다
+- 화면흐름이 「완성」 되면: `/product:wireframe {폴더}`
+    - 화면 상태마다 pug-frame 데스크톱·모바일 프레임과 「변동사항」이 든 `wireframe.md` 가 생긴다. design.md 가 있으면 시나리오마다 API 와 백엔드 변동사항도 붙는다
+    - 공유할 HTML 보드가 필요하면 설명에 "보드" 나 "아티팩트" 를 넣는다
 - 정해진 인수 조건을 예시로 맞춰 볼 때: 요구사항 문서가 생긴 뒤 `/product:bdd {requirements.md 경로}`
     - `scenarios.md` 에 시나리오와 「미결 사항」이 생긴다. 규칙은 `skills/bdd/SKILL.md` 「기획 경로」에 있다
     - 결정에 답한 뒤 같은 명령을 다시 부르면 미결 사항이 시나리오로 바뀐다
