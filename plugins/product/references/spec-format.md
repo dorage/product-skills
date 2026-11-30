@@ -1,6 +1,6 @@
 # 스펙 포맷
 
-문서를 쓰는 모든 단계(`product:draft`·`product:persona-review`·`product:design`·`product:flow`·`product:task`·`product:brief`·`product:quick`·`product:bdd`·`product:as-is`)가 함께 따르는 공용 포맷이다. 결정·마커·답 반영·저장 위치·문서 머리말의 모양은 이 문서 한 곳에 있다. 윤문은 원칙 문서 [[polish-keeps-content]] 에 있다.
+문서를 쓰는 모든 단계(`product:draft`·`product:persona-review`·`product:design`·`product:flow`·`product:wireframe`·`product:task`·`product:brief`·`product:quick`·`product:bdd`·`product:as-is`)가 함께 따르는 공용 포맷이다. 결정·마커·답 반영·저장 위치·문서 머리말의 모양은 이 문서 한 곳에 있다. 윤문은 원칙 문서 [[polish-keeps-content]] 에 있다.
 
 `[[이름]]` 은 `${CLAUDE_PLUGIN_ROOT}/principles/{이름}.md` 를 가리킨다. 다른 폴더에서 같은 이름의 파일을 찾지 않는다.
 
@@ -27,6 +27,7 @@
 - 그룹 문자는 문서마다 쓰는 범위가 다르다. 한 기능의 결정 ID 가 두 문서에서 겹치지 않게 하기 위해서다
     - 요구사항(`product:draft`, `product:quick` 의 요구사항): `A`~`H`
     - 화면흐름(`product:flow`): `M`~`R`
+    - 와이어프레임(`product:wireframe`): `I`~`L`
     - 설계(`product:design`, `product:quick` 의 설계 절): `S`~`Z`
 - 범위 안의 글자가 모자라면 글자를 더 쓰지 않는다. 기능을 더 작게 나누자고 마스터에게 권한다. 나눌 경계(요구사항 번호 묶음)를 함께 적는다. 결정이 이만큼 많으면 한 문서로 다루기에 기능이 크다는 뜻이기 때문이다
 - 결정마다
@@ -94,7 +95,7 @@
 
 ## 저장 위치
 
-`product:draft`·`product:quick`·`product:persona-review`·`product:design`·`product:flow`·`product:brief`·`product:task`·`product:bdd`·`product:as-is` 가 문서를 쓰는 자리다. 문서는 `/product:setup` 으로 셋업한 product 폴더(`.product/`) 안 기능 폴더에 모은다. 어느 폴더에서 스킬을 불러도 위로 가장 가까운 product 폴더 한 곳에 한 기능의 문서가 쌓이게 하려는 것이다.
+`product:draft`·`product:quick`·`product:persona-review`·`product:design`·`product:flow`·`product:wireframe`·`product:brief`·`product:task`·`product:bdd`·`product:as-is` 가 문서를 쓰는 자리다. 문서는 `/product:setup` 으로 셋업한 product 폴더(`.product/`) 안 기능 폴더에 모은다. 어느 폴더에서 스킬을 불러도 위로 가장 가까운 product 폴더 한 곳에 한 기능의 문서가 쌓이게 하려는 것이다.
 
 product 폴더 이름은 설정 파일(`.product-settings`)의 `productDirName` 으로 바꿀 수 있다. 없으면 `.product` 다. 스킬은 이름을 짐작하지 않고 아래 명령이 돌려준 `productDir` 만 쓴다. 아래 예시의 `.product/` 도 그 자리에 `productDir` 이 들어간다.
 
@@ -124,7 +125,7 @@ fi
 
 ### 기능 폴더
 
-- `{productDir}/features/{yymmdd}_{feature_summary}/` 한 폴더에 한 요청의 `requirements.md`·`design.md`·`flow.md`·`brief.md`·`tasks.md`·`scenarios.md`·`features/` 를 모은다
+- `{productDir}/features/{yymmdd}_{feature_summary}/` 한 폴더에 한 요청의 `requirements.md`·`design.md`·`flow.md`·`wireframe.md`·`brief.md`·`tasks.md`·`scenarios.md`·`features/` 를 모은다
     - 예: `.product/features/261102_partner-cafe-staff-discount/requirements.md`
 - `{yymmdd}`: 폴더를 만드는 날의 로컬 날짜 6자리 (예: 2026-11-02 → `261102`)
 - `{feature_summary}`: 설명을 영어 kebab-case 로 줄인 이름. 원문을 옮기지 않고 핵심 명사 위주로 줄인다
@@ -143,7 +144,7 @@ fi
 - 없으면
     - `product:draft`·`product:quick` → `{productDir}/features/` 아래에 새 기능 폴더를 만든다. 둘 다 한 기능의 첫 문서를 쓰기 때문이다. `features/` 가 없으면 함께 만든다
     - `product:as-is` → `features/` 가 아니라 `{productDir}/as-is/` 아래에 새 조사 폴더를 만든다. 폴더 이름 규칙은 「기능 폴더」와 같다. 만들 기능이 아니라 지금 기능을 적은 문서라서 기능 폴더와 섞지 않는다 (`references/as-is.md`)
-    - `product:persona-review`·`product:design`·`product:flow`·`product:brief`·`product:task`·`product:bdd` → `{productDir}/features/` 의 폴더를 최대 4개로 `AskUserQuestion` 한 번에 보여 주고 고르게 한다. 아래 명령의 순서대로 보여 주고, 첫 옵션이 가장 최근 폴더다
+    - `product:persona-review`·`product:design`·`product:flow`·`product:wireframe`·`product:brief`·`product:task`·`product:bdd` → `{productDir}/features/` 의 폴더를 최대 4개로 `AskUserQuestion` 한 번에 보여 주고 고르게 한다. 아래 명령의 순서대로 보여 주고, 첫 옵션이 가장 최근 폴더다
         - 폴더가 하나도 없으면 쓰지 않고 "`/product:draft` 를 먼저 실행하세요" 한 줄을 남긴다
     - `legacyDir` 가 `null` 이 아니면 고르게 할 때(폴더가 없다는 줄을 남길 때도) "예전 기능은 `{legacyDir}` 에 있습니다. 경로를 주면 이어 씁니다" 한 줄을 함께 남긴다. 예전 보관 폴더 안의 파일은 옮기거나 지우지 않는다
 
@@ -200,4 +201,5 @@ perl -pi -e 'BEGIN { $m = shift } if (!$d && /^\d{4}-\d{2}-\d{2} · @/) { s/^(.*
     - 머리말 줄이 아예 없는 옛 문서는 아무것도 바뀌지 않는다. 줄을 새로 만들지 않는다. 작성일자와 저자를 지어내게 되기 때문이다
 - 두는 문서: [[polish-keeps-content]] 「대상과 때」의 대상 문서
 - `brief.md`: 원본 `requirements.md` 의 머리말 줄을 그대로 옮긴다. brief 의 문장은 원본의 문장이라 원본의 표기가 그대로 맞다
+- `wireframe.md`: 머리말 줄을 두고 윤문 표기는 늘 `윤문 안 함` 이다. 윤문을 거치지 않는 문서라서다 ([[polish-keeps-content]] 「대상과 때」)
 - 두지 않는 것: `features/*.feature`·`scenarios.md`, `kickstart.md`, 공유 문서 경로로 쓴 문서. 윤문을 거칠 일이 없는 결과물이고, 저마다 맨 위 모양(Gherkin 머리, 읽을 문서 목록, 공유 문서 도구의 날짜·작성자 줄)이 따로 있다

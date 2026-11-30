@@ -9,7 +9,7 @@ npx tsx plugins/product/evals/run.ts
 
 ## 무엇을 보는가
 
-문서를 쓰는 여덟 스킬마다 case 하나를 둔다. `as-is` 는 아직 case 가 없다. 조사할 코드 fixture 가 필요해서 따로 더한다. 모두 같은 작은 도메인(제휴 카페 임직원 할인)을 쓴다.
+문서를 쓰는 여덟 스킬마다 case 하나를 둔다. `as-is` 와 `wireframe` 은 아직 case 가 없다. `as-is` 는 조사할 코드 fixture 가, `wireframe` 은 「완성」 화면흐름 fixture 가 필요해서 따로 더한다. 그때까지 `wireframe` 은 `skills/wireframe/check.mjs` 를 `references/wireframe/example/wireframe.md` 에 돌려 확인한다. 모두 같은 작은 도메인(제휴 카페 임직원 할인)을 쓴다.
 
 | case | 스킬 | 결과물 | 미리 깔아 두는 입력 |
 | --- | --- | --- | --- |
