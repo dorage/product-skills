@@ -60,9 +60,13 @@ flowchart LR
     req --> kck
     des --> kck
     tsk --> kck
+    bld["/product:build<br/>문서를 쓰지 않는다"]
+    req --> bld
+    des -.-> bld
+    tsk -.-> bld
 ```
 
-화살표는 "뒤 문서가 앞 문서를 읽는다" 는 뜻이다. 「완성」 이 붙은 화살표는 앞 문서가 `references/design.md` 「완성」 조건을 채워야 뒤 문서를 쓸 수 있다는 뜻이다.
+화살표는 "뒤 문서가 앞 문서를 읽는다" 는 뜻이다. 점선은 있으면 읽는다는 뜻이다. 「완성」 이 붙은 화살표는 앞 문서가 `references/design.md` 「완성」 조건을 채워야 뒤 문서를 쓸 수 있다는 뜻이다.
 
 ## 앞 문서가 없을 때
 
@@ -74,6 +78,7 @@ flowchart LR
 - tasks.md: 둘 중 하나라도 없으면 쓰지 않고 빠진 문서를 만드는 명령을 안내한다. design.md 가 「완성」 이 아니면 남은 결정을 알려 준다
 - features/, scenarios.md: requirements.md 가 없으면 쓰지 않고 `/product:draft` 를 안내한다. requirements.md 경로를 받거나 폴더에 design.md 가 없으면 scenarios.md 를 쓴다. 열린 결정이 남아 있어도 멈추지 않고, 정해지지 않은 인수 조건은 scenarios.md 「미결 사항」에 남긴다. 그 밖에는 features/ 를 쓰고, design.md 가 「완성」 이 아니면 남은 결정을 알려 준다
 - kickstart.md: 세 문서 중 하나라도 없으면 쓰지 않고 빠진 문서를 만드는 명령을 안내한다. tasks.md 에 남은 작업이 없으면 새 세션을 띄우지 않는다
+- build: 문서를 쓰지 않고 tasks.md 의 진행 표시만 고친다. requirements.md 가 없으면 시작하지 않는다. design.md 가 있는데 tasks.md 가 없으면 `/product:task` 를, 둘 다 없고 requirements.md 에 「설계」 절도 없으면 `/product:design` 을 안내한다
 - flow.md: requirements.md 가 없으면 쓰지 않고 `/product:draft` 를 안내한다. design.md 는 없어도 쓴다. requirements.md 에 열린 결정이 남아 있어도 추천안으로 그린다
 - brief.md: requirements.md 가 없으면 쓰지 않고 `/product:draft` 를 안내한다
 
@@ -85,4 +90,4 @@ flowchart LR
 - design.md 를 고쳤다 → `/product:task`, `/product:bdd` 를 다시 부른다
     - tasks.md 는 이미 끝난(`done`) 작업을 그대로 두고 고친다
 - features/, scenarios.md, flow.md, brief 문서는 다른 문서가 읽지 않는다. 고쳐도 다시 부를 명령이 없다
-- tasks.md 를 고쳤다 → 이미 띄운 지휘 세션은 tasks.md 를 다시 읽으면 된다. kickstart.md 는 tasks.md 를 가리키기만 해서 다시 쓸 것이 없다
+- tasks.md 를 고쳤다 → 이미 띄운 지휘 세션과 build 를 돌리는 세션은 tasks.md 를 다시 읽으면 된다. kickstart.md 는 tasks.md 를 가리키기만 해서 다시 쓸 것이 없다
