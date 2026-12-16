@@ -10,9 +10,12 @@ description: 기능 폴더의 requirements.md·design.md·tasks.md 와 지금 �
 - 세 문서에 없는 지금 세션의 맥락을 인수인계 문서 `kickstart.md` 로 남긴다
 - 그 문서를 물린 새 세션(지휘 세션)을 fable 모델로 백그라운드에 띄운다. 결과는 기다리지 않는다
 
-먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 「저장 위치」와 `${CLAUDE_PLUGIN_ROOT}/references/kickstart.md` 를 읽는다. 인수인계 문서의 모양과 지휘 세션의 역할 규칙은 뒤 문서에 있다. 이 스킬은 "어떤 순서로 넘기는가" 만 정한다.
+`[[이름]]` 은 `${CLAUDE_PLUGIN_ROOT}/principles/{이름}.md` 를 가리킨다. 다른 폴더에서 같은 이름의 파일을 찾지 않는다.
+
+먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 「저장 위치」와 `${CLAUDE_PLUGIN_ROOT}/references/kickstart.md` 를 읽고, [[subagent-implements]] 를 읽는다. 인수인계 문서의 모양은 kickstart.md 에, 지휘 세션의 역할 규칙은 그 원칙에 있다. 이 스킬은 "어떤 순서로 넘기는가" 만 정한다.
 
 - `product:task`: 구현 계획 문서(tasks.md). 이 스킬의 입력이다
+- `product:build`: 같은 역할을 지금 세션이 맡는다. 새 세션을 띄우지 않고 끝까지 볼 때 쓴다
 - 이 스킬은 코드를 바꾸지 않고, 워크트리·브랜치·PR 도 만들지 않는다. 지휘 세션이 리포의 규칙대로 준비한다
 
 ## 입력 찾기
@@ -28,6 +31,7 @@ description: 기능 폴더의 requirements.md·design.md·tasks.md 와 지금 �
 ## 인수인계 문서 쓰기
 
 - `references/kickstart.md` 「문서 구성」대로 기능 폴더의 `kickstart.md` 를 쓴다
+- 「역할」에는 kickstart.md 「역할 규칙」대로 [[subagent-implements]] 「규칙」 절의 불릿을 그대로 옮겨 넣는다
 - 세 문서에 이미 있는 것은 옮겨 적지 않는다. 이 세션에만 있는 것을 적는다: 마스터가 채팅에서 말한 제약과 지시(원문 그대로), 문서에 반영되지 않은 결정과 버린 대안과 그 이유, 직접 돌려 본 명령과 결과, 확정하지 못한 것
 - 이 세션에 넘길 맥락이 없으면(새로 연 세션에서 부른 경우) 그 절에 "없음" 을 적는다. 절을 지우지 않는다
 - `kickstart.md` 가 이미 있으면 읽고, 「진행 기록」과 앞선 맥락을 그대로 둔 채 이번 세션의 맥락을 덧붙인다
