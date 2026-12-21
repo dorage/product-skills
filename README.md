@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [product](plugins/product/README.md) | 기획·개발 | 요구사항 → 설계 → 화면흐름 → 구현 계획 → 테스트 시나리오를 문서로 쓰는 스펙 주도 개발 스킬 |
 | [report](plugins/report/README.md) | 보고하는 사람 | 자료와 주장을 가로 16:9 발표 자료 PDF 로 만드는 스킬, 커밋·PR 로 기간·기능 단위 진행 보고 PDF 를 만드는 스킬, 그 스킬이 따르는 원칙 문서 |
+| [mvp](plugins/mvp/README.md) | MVP 를 빨리 만드는 사람 | 핵심 기능의 불변식만 묻고 나머지 결정은 추천안으로 정해 두는 스펙 스킬. product 플러그인이 함께 필요하다 |
 
 ## 설치
 
