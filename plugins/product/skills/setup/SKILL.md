@@ -1,6 +1,6 @@
 ---
 name: setup
-description: 지금 폴더에 product 를 붙여요. 리포지토리 외부 셋업(지금 폴더를 product 루트로 삼고 리포를 repos/ 아래 submodule 로 더함)과 리포지토리 내부 셋업(리포 안에 .product/ 를 만들어 커밋 1개) 중 하나를 고르게 하고, 문서를 쓰는 스킬이 찾을 product 폴더(.product/)와 설정 파일(.product-settings)을 만들어요. 셋업은 npm 의 product CLI(`@dorage/product`)가 맡고, 기대 버전이 없으면 설치하고, npm 이 없으면 같은 셋업을 하는 setup.sh 를 써요. 산출물 윤문에 쓰는 윤문 도구(principles/polish-tool.md)가 없으면 설치해요. 이미 셋업한 폴더면 셋업 방식과 경로만 알려요. 트리거 - `/product:setup`, "product 준비해줘", "product 셋업해줘"
+description: product 스킬이 문서를 모을 폴더(.product/)를 만들고 product CLI 와 윤문 도구를 준비해요. 트리거 - `/product:setup`, "product 준비해줘", "product 셋업해줘". 다른 product 스킬이 product 폴더나 CLI 가 없다고 멈췄을 때도 써요.
 ---
 
 # product:setup — product 폴더 셋업과 윤문 도구 준비

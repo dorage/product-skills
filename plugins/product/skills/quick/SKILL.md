@@ -1,6 +1,6 @@
 ---
 name: quick
-description: 채팅으로 바로 시작하는 작업의 스펙을 크기와 상관없이 기능 폴더({yymmdd}_{feature_summary})의 requirements.md 로 써요. 다른 문서에서 넘어온 내용으로 요구사항 문서를 쓰는 건 product:draft 가 맡아요. 포맷은 product:draft 와 같아요 - 필요한 결정(A1, 옵션과 추천안), 요구사항(사용자 스토리 + EARS 인수 조건 + 업무 규칙 + 범위 밖), 마커, 그리고 설계(컴포넌트·시퀀스·오류·테스트 층. 설계가 크면 product:design 으로). 코드는 바꾸지 않아요. 마스터가 "A1. a" 처럼 답하면 같은 문서에 반영해요. 트리거 - `/product:quick {description}`, "간단히 스펙만", "채팅으로 바로 스펙"
+description: 채팅에 쓴 설명만으로 바로 시작하는 작업의 스펙(요구사항과 작은 설계)을 requirements.md 한 장으로 쓰고, 마스터가 "A1. a" 처럼 답한 결정을 반영해요. 트리거 - `/product:quick {description}`, "간단히 스펙만", "채팅으로 바로 스펙". 다른 문서에서 넘어온 내용은 product:draft 가, 큰 설계는 product:design 이 맡아요.
 ---
 
 # product:quick — 채팅으로 바로 시작하는 스펙
@@ -34,7 +34,7 @@ spec-format 「저장 위치」를 따른다. 파일 이름은 `requirements.md`
 ## 조사
 
 - `git fetch` 후 `origin/main` 기준으로, 설명이 건드리는 코드만 읽는다
-- 확인한 것은 `@사실 ({경로})`, 못 한 것은 "확인하지 않았다"
+- 확인한 것은 `@사실` 로 적고, 코드 경로는 「설계」 절의 컴포넌트에만 붙인다. 못 한 것은 "확인하지 않았다"
 
 ## 답 반영
 

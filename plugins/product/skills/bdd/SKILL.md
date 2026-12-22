@@ -1,40 +1,18 @@
 ---
 name: bdd
-description: product:draft 의 요구사항 문서(requirements.md)로 Gherkin 시나리오를 써요. requirements.md 경로를 받거나 같은 폴더에 product:design 의 설계 문서(design.md)가 없으면, 테스트 층을 따지지 않고 정해진 인수 조건을 마크다운 문서(scenarios.md)의 gherkin 코드 블록에 쓰고, 아직 정해지지 않은 인수 조건은 같은 문서의 「미결 사항」에 남겨요. 폴더나 design.md 경로를 받았고 설계 문서가 있으면 「완성」인지 확인하고, 「요구사항 추적」 표에서 테스트 층이 E2E·통합인 인수 조건만 features/ 아래 *.feature 에 써요. 요구사항 문서가 없거나 설계 문서가 「완성」이 아니면 쓰지 않고 빠진 명령이나 남은 결정을 알려요. 트리거 - `/product:bdd {requirements.md | design.md 경로 | 폴더}`, "시나리오 써줘", "feature 파일 만들어줘"
+description: 요구사항 문서(requirements.md)의 정해진 인수 조건으로 Gherkin 시나리오를 써요. 트리거 - `/product:bdd {requirements.md | design.md 경로 | 폴더}`, "시나리오 써줘", "feature 파일 만들어줘". 설계 전이면 scenarios.md 에, 완성된 설계가 있으면 features/ 아래 *.feature 에 써요.
 metadata:
   author: AutomationPanda
   source: https://github.com/AutomationPanda/gherkin-guidelines-for-ai
 ---
 
-# Gherkin Guidelines
+# product:bdd — 인수 조건을 Gherkin 시나리오로
 
-This document is a **context contract** for writing, reviewing, and maintaining Gherkin feature files that serve as
-**living documentation** and **specification by example**.
+요구사항 문서의 인수 조건을, 자동화를 모르는 사람도 읽고 그대로 자동화할 수도 있는 Gherkin 시나리오로 쓴다. 문법은 Cucumber 가 읽는 Gherkin(https://cucumber.io/docs/gherkin/reference/)이다.
 
 `[[이름]]` 은 `${CLAUDE_PLUGIN_ROOT}/principles/{이름}.md` 를 가리킨다. 다른 폴더에서 같은 이름의 파일을 찾지 않는다.
 
-The goals are:
-- **Readable** by non-automation stakeholders
-- **Deterministic** enough for LLMs to follow
-- **Automation-ready** without leaking implementation details
-
-This guidance assumes **Cucumber-compatible Gherkin** (the "Queen's Gherkin"). Reference: https://cucumber.io/docs/gherkin/reference/
-
----
-
-## Guiding principles (apply everywhere)
-
-- **Be behavior-driven**: describe *what* the system does, not *how* it’s implemented.
-- **Write for humans first**: any engineer should understand what to do and what should happen.
-- **Specification by example**: scenarios are concrete examples of behavior.
-- **One behavior per scenario**: each scenario targets a single behavior.
-- **Independent scenarios**: each scenario can run in isolation.
-
----
-
-## 레퍼런스
-
-먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 와 `${CLAUDE_PLUGIN_ROOT}/references/bdd.md` 를 읽는다. 파일 구성, 형식, Feature 분할, 시나리오·스텝·표 규칙, 템플릿, 로컬라이제이션, 태그, 예시, 마크다운 문서 모양은 뒤 문서를 따른다. 이 스킬은 위 원칙과 아래의 쓰는 과정만 정한다.
+먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 와 `${CLAUDE_PLUGIN_ROOT}/references/bdd.md` 를 읽는다. 파일 구성, 형식, Feature 분할, 시나리오·스텝·표 규칙, 템플릿, 로컬라이제이션, 태그, 예시, 마크다운 문서 모양은 뒤 문서를 따른다. 이 스킬은 쓰는 과정만 정한다.
 
 ## 입력 찾기
 

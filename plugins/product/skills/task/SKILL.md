@@ -1,6 +1,6 @@
 ---
 name: task
-description: product:draft 의 요구사항 문서(requirements.md)와 product:design 의 설계 문서(design.md)를 받아, 같은 폴더에 구현 계획 문서(tasks.md)를 써요. 맨 위에 작업 DAG 를 mermaid flowchart 로 그려 완료(파란색)와 미완료(연한 파란색)를 색으로 나누고, 그 아래에 작업마다 절차·선행·가리키는 곳·바꿀 파일·완료 확인을 적어요. 규칙·수치·인터페이스는 옮겨 적지 않고 두 문서의 번호로 가리켜요. 설계 문서가 「완성」이 아니면 쓰지 않고 남은 결정을 알려요. 트리거 - `/product:task {폴더 | requirements.md | design.md 경로}`, "구현 계획 써줘", "tasks.md 만들어줘"
+description: 요구사항 문서와 완성된 설계 문서(design.md)로, 작업 순서와 의존 관계를 그림으로 보여 주는 구현 계획 문서(tasks.md)를 써요. 트리거 - `/product:task {폴더 | requirements.md | design.md 경로}`, "구현 계획 써줘", "tasks.md 만들어줘".
 ---
 
 # product:task — 설계 다음의 구현 계획 문서
@@ -50,8 +50,8 @@ description: product:draft 의 요구사항 문서(requirements.md)와 product:d
 
 - 첫 줄: 지금 바로 시작할 수 있는 작업(선행이 없는 작업) ID 목록
 - 둘째 줄: 문서 경로(클릭 가능한 `path`)
-- 무엇을 썼는지 불릿 5개 이하. 작업 수와 「요구사항 추적」 행 커버 수(예: 18/18)를 포함한다
-- 설계의 빈 곳을 찾았으면 `design.md` 에 올릴 결정 문장을 한 줄씩, 3개 이하
+- 무엇을 썼는지 짧은 불릿으로. 작업 수와 「요구사항 추적」 행 커버 수(예: 18/18)를 포함한다
+- 설계의 빈 곳을 찾았으면 `design.md` 에 올릴 결정 문장을 빠짐없이 한 줄씩. tasks.md 에는 쓰지 않는 내용이라 여기서 빠지면 사라진다
 
 ## 하지 않는 것
 
