@@ -1,6 +1,6 @@
 ---
 name: design
-description: product:draft 가 쓴 요구사항 문서(requirements.md)를 받아, 같은 폴더에 설계 문서(design.md)를 써요. 시스템 아키텍처, 컴포넌트 설계, 시퀀스 다이어그램, 데이터 흐름, 오류 처리, 안전망, 테스트 전략, 요구사항 추적을 담고, 요구사항은 번호로 가리키기만 해요. 요구사항 문서에 열린 결정이 남아 있어도 추천안 기준으로 설계하고 옵션별 차이를 붙여요. 되돌리기 어려운 선택은 볼드 결정, 나머지는 추천안을 적용한 이탤릭 결정으로 둬요. 마스터가 "S1. a" 또는 결정 옆 `->` 에 답하면 같은 문서에 반영해요. 작은 설계는 `product:quick` 이 쓰는 requirements.md 의 「설계」 절이 맡아요. 트리거 - `/product:design {requirements.md 경로}`, "설계 문서 써줘", "design.md 만들어줘"
+description: 요구사항 문서(requirements.md)를 받아 같은 폴더에 설계 문서(design.md)를 쓰고, 마스터가 "S1. a" 처럼 답한 설계 결정을 반영해요. 트리거 - `/product:design {requirements.md 경로}`, "설계 문서 써줘", "design.md 만들어줘". 작은 설계는 product:quick 이 요구사항과 한 문서에 써요.
 ---
 
 # product:design — 요구사항 다음의 설계 문서

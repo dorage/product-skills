@@ -1,6 +1,6 @@
 ---
 name: build
-description: 기능 폴더의 문서(requirements.md, 있으면 design.md·tasks.md)를 보고 지금 세션에서 구현을 시작해요. 지금 세션은 시작과 검수만 맡고, 코드 수정·커밋·조사는 작업마다 서브에이전트에 맡겨요. 검수는 서브에이전트의 보고가 아니라 실제 변경과 완료 확인 명령의 결과로 하고, 통과한 작업만 완료로 표시해요. tasks.md 가 있으면 그 작업 DAG 를 따르고, product:quick 의 작은 스펙이면 「설계」 절로 작업을 나눠요. 새 세션에 넘기고 기다리지 않으려면 product:kickstart 를 써요. 트리거 - `/product:build {폴더 | 문서 경로} [추가 지시]`, "구현 시작해줘", "개발 시작해줘", "이 세션에서 구현해줘"
+description: 준비된 기능 문서(requirements.md, 있으면 design.md·tasks.md)를 보고 지금 세션에서 구현해요. 트리거 - `/product:build {폴더 | 문서 경로} [추가 지시]`, "구현 시작해줘", "개발 시작해줘", "이 세션에서 구현해줘". 새 세션에 넘기고 기다리지 않으려면 product:kickstart 를 써요.
 ---
 
 # product:build — 지금 세션이 지시·검수하고 서브에이전트가 구현

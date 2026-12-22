@@ -1,6 +1,6 @@
 ---
 name: kickstart
-description: 기능 폴더의 requirements.md·design.md·tasks.md 와 지금 세션의 맥락을 인수인계 문서(kickstart.md)로 묶고, 그 문서를 물린 새 세션을 fable 모델로 백그라운드에 띄워 구현에 착수시켜요. 새 세션은 지시와 검수만 하고 코드 수정·커밋은 서브에이전트에 맡겨요. 결과는 기다리지 않아요. tasks.md 가 없거나 남은 작업이 없으면 띄우지 않아요. 트리거 - `/product:kickstart {폴더 | 문서 경로} [추가 지시]`, "구현 착수해줘", "새 세션 띄워서 구현 시작해줘"
+description: 준비된 기능 문서 셋(requirements.md·design.md·tasks.md)과 지금 세션의 맥락을, 백그라운드로 띄운 fable 모델의 새 세션에 넘겨 구현을 시작하게 해요. 트리거 - `/product:kickstart {폴더 | 문서 경로} [추가 지시]`, "구현 착수해줘", "새 세션 띄워서 구현 시작해줘". 지금 세션에서 구현하려면 product:build 를 써요.
 ---
 
 # product:kickstart — 문서와 맥락을 넘겨 새 세션에서 구현 착수

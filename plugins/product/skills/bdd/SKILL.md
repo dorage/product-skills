@@ -1,6 +1,6 @@
 ---
 name: bdd
-description: product:draft 의 요구사항 문서(requirements.md)로 Gherkin 시나리오를 써요. requirements.md 경로를 받거나 같은 폴더에 product:design 의 설계 문서(design.md)가 없으면, 테스트 층을 따지지 않고 정해진 인수 조건을 마크다운 문서(scenarios.md)의 gherkin 코드 블록에 쓰고, 아직 정해지지 않은 인수 조건은 같은 문서의 「미결 사항」에 남겨요. 폴더나 design.md 경로를 받았고 설계 문서가 있으면 「완성」인지 확인하고, 「요구사항 추적」 표에서 테스트 층이 E2E·통합인 인수 조건만 features/ 아래 *.feature 에 써요. 요구사항 문서가 없거나 설계 문서가 「완성」이 아니면 쓰지 않고 빠진 명령이나 남은 결정을 알려요. 트리거 - `/product:bdd {requirements.md | design.md 경로 | 폴더}`, "시나리오 써줘", "feature 파일 만들어줘"
+description: 요구사항 문서(requirements.md)의 정해진 인수 조건으로 Gherkin 시나리오를 써요. 트리거 - `/product:bdd {requirements.md | design.md 경로 | 폴더}`, "시나리오 써줘", "feature 파일 만들어줘". 설계 전이면 scenarios.md 에, 완성된 설계가 있으면 features/ 아래 *.feature 에 써요.
 metadata:
   author: AutomationPanda
   source: https://github.com/AutomationPanda/gherkin-guidelines-for-ai

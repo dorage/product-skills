@@ -1,6 +1,6 @@
 ---
 name: persona-review
-description: product:draft 의 요구사항 문서(requirements.md)를 받아, 「참여자」 표의 참여자마다 검토 에이전트를 하나씩 동시에 띄워 "그 참여자가 참여해야 하는데 문서에 없는 과정"을 찾아요. 찾은 빈 곳은 합쳐서 같은 문서에 인수 조건(@초안)·열린 결정·@미정 결정·별개 작업으로 반영하고, 문서 맨 아래 「참여자별 검토 기록」에 참여자마다 확인한 과정과 반영한 곳을 남겨요. 기획 수준의 검증 스킬이고, product:draft 가 참여자가 확정되면 이 스킬을 불러요. 트리거 - `/product:persona-review {폴더 | requirements.md 경로}`, "참여자별로 시나리오 검토해줘", "주체별로 빠진 거 없는지 봐줘"
+description: 요구사항 문서(requirements.md)를 참여자마다 다른 에이전트가 읽고, 그 참여자가 겪는데 문서에 없는 과정을 찾아 같은 문서에 채워요. 트리거 - `/product:persona-review {폴더 | requirements.md 경로}`, "참여자별로 시나리오 검토해줘", "주체별로 빠진 거 없는지 봐줘". product:draft 도 참여자가 확정되면 이 스킬을 불러요.
 ---
 
 # product:persona-review — 참여자별 시나리오 검토
