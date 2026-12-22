@@ -12,7 +12,6 @@ description: 다른 문서(회의록·기획서·wiki 등)에서 넘어온 내�
 먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 와 `${CLAUDE_PLUGIN_ROOT}/references/draft.md` 를 읽는다. 결정·마커·답 반영은 앞 문서를, 절 구성과 요구사항 템플릿은 뒤 문서를 따른다. 이 스킬은 "문서를 어떤 순서로 쓰는가" 만 정한다.
 
 - `product:quick`: 같은 포맷을 채팅 설명 하나로 바로 시작해 `requirements.md` 한 장에 요구사항과 설계 절을 함께 쓴다. 넘겨받은 문서가 없으면 크기와 상관없이 그쪽을 권한다
-- `spec-build`: 이미 있는 PR·브랜치를 검토하는 문서다. 이 스킬은 아직 코드가 없는 기능의 요구사항을 처음 세운다
 - `product:design`: 이 문서를 입력으로 같은 폴더에 `design.md`(어떻게 만드는가)를 쓴다
 
 ## 형식 고르기
@@ -67,7 +66,7 @@ spec-format 「저장 위치」를 따른다. 파일 이름은 `requirements.md`
 
 ## 공유 문서 경로
 
-`spec-build-artifact` 의 「도구 확인」「Docs 경로」「대체 경로」를 그대로 따른다. 다른 점만 적는다.
+공유 문서를 만드는 연결 도구(예: Claude Docs)가 이 세션에 있으면 그 도구의 안내를 먼저 읽고 그대로 따른다. 없으면 "공유 문서를 만들 도구가 없어 로컬 마크다운으로 씁니다" 한 줄을 남기고 「마크다운 경로」로 간다. 아래는 이 스킬에서만 다른 점이다.
 
 - 뼈대의 `pending` 블록은 `references/draft.md` 「절 구성」의 절마다 하나다. `intent` 에 절 이름과 들어갈 내용을 적는다
 - 흐름 그림은 widget 다이어그램으로 그리고 screenshot 으로 확인한다
