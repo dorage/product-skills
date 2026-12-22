@@ -9,6 +9,7 @@
   },
   "enabledPlugins": {
     "product@product-skills": true,
-    "report@product-skills": true
+    "report@product-skills": true,
+    "mvp@product-skills": true
   }
 }
