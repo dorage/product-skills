@@ -148,7 +148,7 @@ features/
 
 - **MUST** write steps in **third person** and **present tense**.
 - **MUST** use **subject–predicate** phrasing.
-- **MUST** use proper English grammar and spelling.
+- **MUST** write scenarios in Korean, with `# language: ko` on the first line and correct Korean grammar and spelling.
 - **SHOULD** minimize punctuation; use it only when required for readability.
 - **MUST** use double quotes (`"`) for string parameters.
 - **SHOULD NOT** combine multiple actions/assertions with conjunctions inside one step; split into

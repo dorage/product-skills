@@ -44,7 +44,7 @@ product-skills/
 ├── principles/                       ← 그 규칙의 내용
 ├── scripts/update.ts                 ← 플러그인·스킬·CLI 를 한 번에 올리는 스크립트
 └── plugins/
-    ├── shared/                       ← 여러 플러그인이 함께 쓰는 파일 (필요해지면 만든다)
+    ├── shared/                       ← 여러 플러그인이 함께 쓰는 파일
     └── {플러그인}/
         ├── .claude-plugin/plugin.json
         ├── skills/
