@@ -6,35 +6,13 @@ metadata:
   source: https://github.com/AutomationPanda/gherkin-guidelines-for-ai
 ---
 
-# Gherkin Guidelines
+# product:bdd — 인수 조건을 Gherkin 시나리오로
 
-This document is a **context contract** for writing, reviewing, and maintaining Gherkin feature files that serve as
-**living documentation** and **specification by example**.
+요구사항 문서의 인수 조건을, 자동화를 모르는 사람도 읽고 그대로 자동화할 수도 있는 Gherkin 시나리오로 쓴다. 문법은 Cucumber 가 읽는 Gherkin(https://cucumber.io/docs/gherkin/reference/)이다.
 
 `[[이름]]` 은 `${CLAUDE_PLUGIN_ROOT}/principles/{이름}.md` 를 가리킨다. 다른 폴더에서 같은 이름의 파일을 찾지 않는다.
 
-The goals are:
-- **Readable** by non-automation stakeholders
-- **Deterministic** enough for LLMs to follow
-- **Automation-ready** without leaking implementation details
-
-This guidance assumes **Cucumber-compatible Gherkin** (the "Queen's Gherkin"). Reference: https://cucumber.io/docs/gherkin/reference/
-
----
-
-## Guiding principles (apply everywhere)
-
-- **Be behavior-driven**: describe *what* the system does, not *how* it’s implemented.
-- **Write for humans first**: any engineer should understand what to do and what should happen.
-- **Specification by example**: scenarios are concrete examples of behavior.
-- **One behavior per scenario**: each scenario targets a single behavior.
-- **Independent scenarios**: each scenario can run in isolation.
-
----
-
-## 레퍼런스
-
-먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 와 `${CLAUDE_PLUGIN_ROOT}/references/bdd.md` 를 읽는다. 파일 구성, 형식, Feature 분할, 시나리오·스텝·표 규칙, 템플릿, 로컬라이제이션, 태그, 예시, 마크다운 문서 모양은 뒤 문서를 따른다. 이 스킬은 위 원칙과 아래의 쓰는 과정만 정한다.
+먼저 `${CLAUDE_PLUGIN_ROOT}/references/spec-format.md` 와 `${CLAUDE_PLUGIN_ROOT}/references/bdd.md` 를 읽는다. 파일 구성, 형식, Feature 분할, 시나리오·스텝·표 규칙, 템플릿, 로컬라이제이션, 태그, 예시, 마크다운 문서 모양은 뒤 문서를 따른다. 이 스킬은 쓰는 과정만 정한다.
 
 ## 입력 찾기
 
