@@ -30,6 +30,7 @@
 
 윤문 도구에 그대로 넘긴다.
 
+- 문서 맨 앞의 frontmatter
 - 머리말 줄 (`references/spec-format.md` 「문서 머리말」)
 - 헤딩 줄
 - `@` 마커와 괄호 속 출처
@@ -45,6 +46,7 @@
 
 ```bash
 keep() {
+  awk 'NR==1 && !/^---$/{exit} {print} NR>1 && /^---$/{exit}' "$1"
   grep -E '^#' "$1"
   awk '/^```/{f=!f; print; next} f' "$1"
   grep -c '^|' "$1"
