@@ -96,31 +96,52 @@
 
 `product:draft`·`product:quick`·`product:persona-review`·`product:design`·`product:flow`·`product:brief`·`product:task`·`product:bdd`·`product:as-is` 가 문서를 쓰는 자리다. 문서는 `/product:setup` 으로 셋업한 product 폴더(`.product/`) 안 기능 폴더에 모은다. 어느 폴더에서 스킬을 불러도 위로 가장 가까운 product 폴더 한 곳에 한 기능의 문서가 쌓이게 하려는 것이다.
 
-product 폴더 이름은 설정 파일(`.product-settings`)의 `productDirName` 으로 바꿀 수 있다. 없으면 `.product` 다. 스킬은 이름을 짐작하지 않고 아래 명령이 돌려준 `productDir` 만 쓴다. 아래 예시의 `.product/` 도 그 자리에 `productDir` 이 들어간다.
+product 폴더 이름은 기본이 `.product` 다. 다른 이름을 쓰면 바로 옆에 둔 설정 파일(`.product-settings`)이 알려 준다. 스킬은 이름을 짐작하지 않고 아래 명령이 돌려준 `productDir` 만 쓴다. 이 문서들의 예시에 나온 `.product/` 자리에도 `productDir` 이 들어간다.
+
+### 설정 파일
+
+`.product-settings` 는 product 폴더와 같은 위치에 두는 YAML 파일이다. 없어도 된다. 스킬은 아래 두 키만 읽고 나머지는 무시한다.
+
+```yaml
+productDirName: specs
+mode: internal
+```
+
+- `productDirName`: 문서를 읽고 쓸 폴더 이름. 설정 파일 바로 옆 폴더 이름 하나이고, 경로는 쓸 수 없다. 없으면 `.product` 다
+- `mode`: `external`(외부 셋업) 또는 `internal`(내부 셋업). 없으면 옆의 `.gitmodules` 에 `repos/` 아래 submodule 이 있을 때 `external`, 아니면 `internal` 로 본다
 
 ### product 폴더 찾기
 
-문서를 쓰기 전에 아래 명령을 그대로 실행한다. 경로를 받았을 때도 실행한다(「폴더 고르기」).
+문서를 쓰기 전에 아래 명령을 그대로 실행한다. 지금 폴더에서 위로 올라가며 처음 만나는 `.product-settings` 나 `.product/` 를 찾는다. 경로를 받았을 때는 첫 줄의 `.` 을 그 경로로 바꾼다(「폴더 고르기」). 아직 없는 파일 경로여도 된다.
 
 ```bash
-if command -v product >/dev/null 2>&1; then
-  product root --json --expect "$(cat {플러그인 폴더}/cli-version)"; echo "EXIT $?"
+from="."
+while [ ! -d "$from" ]; do from=$(dirname "$from"); done
+from=$(cd "$from" && pwd -P); d=$from
+while [ ! -f "$d/.product-settings" ] && [ ! -d "$d/.product" ] && [ "$d" != / ]; do d=$(dirname "$d"); done
+setting() { sed -n "s/^$1:[[:space:]]*//p" "$d/.product-settings" 2>/dev/null | head -n 1 | tr -d "\r\"'" | sed 's/[[:space:]]#.*$//; s/^#.*$//; s/[[:space:]]*$//'; }
+name=$(setting productDirName); name=${name:-.product}; mode=$(setting mode)
+if [ ! -f "$d/.product-settings" ] && [ ! -d "$d/.product" ]; then echo "NONE"
 else
-  echo "NO_CLI"
+  case "$name" in
+    */*|*\\*|.|..) echo "BAD_SETTINGS $d/.product-settings productDirName: $name" ;;
+    *)
+      echo "productDir: $d/$name"
+      case "$mode" in
+        external|internal) ;;
+        *) if grep -Eq 'path = repos/' "$d/.gitmodules" 2>/dev/null; then mode=external; else mode=internal; fi ;;
+      esac
+      echo "mode: $mode"
+      case "$from/" in "$d"/repos/?*) r=${from#"$d"/repos/}; echo "inRepos: ${r%%/*}" ;; esac ;;
+  esac
 fi
 ```
 
-- `{플러그인 폴더}`: 이 문서가 든 `references/` 의 위 폴더. 스킬이 이 문서를 읽을 때 쓴 `${CLAUDE_PLUGIN_ROOT}` 경로다
-- 경로를 받았으면 `product root` 뒤에 `--from {경로}` 를 붙인다. 아직 없는 파일 경로여도 된다
-
-결과는 아래로 가른다. `EXIT` 가 0 이 아니면 문서를 쓰지 않는다. 경로를 받은 갈래의 `EXIT 4` 만 예외다(「폴더 고르기」). 표준 출력의 JSON 은 실패해도 남는다.
-
-- `EXIT 0`: JSON 의 `productDir`(product 폴더), `mode`(`external` 외부 셋업, `internal` 내부 셋업), `legacyDir`(예전 보관 폴더 `~/.sdd/{리포 이름}/` 이 있으면 그 경로, 없으면 `null`)를 쓴다. `--from` 이면 `inRepos` 도 온다. `--from` 으로 찾은 곳에 product 폴더가 없으면 `productDir`·`mode` 가 `null` 이다
-- `NO_CLI`: "product CLI 가 없습니다. node 를 설치한 뒤 `/product:setup` 을 다시 부르세요" 한 줄
-- `EXIT 3`: "product 폴더가 없습니다. `/product:setup` 을 먼저 부르세요" 한 줄
-- `EXIT 4`: JSON `reason` 의 파일 경로와 문제를 한 줄로 보여 주고 "`/product:setup` 을 다시 부르세요" 한 줄
-- `EXIT 5`: "product CLI 가 플러그인이 기대하는 버전보다 낮습니다. `/product:setup` 을 다시 부르세요" 한 줄
-- 그 밖: JSON `reason` 한 줄
+- `productDir:`: product 폴더의 절대 경로. 이 문서들의 `{productDir}` 자리에 들어간다. 설정 파일만 있고 폴더가 아직 없으면 문서를 쓸 때 만든다
+- `mode:`: `external` 은 외부 셋업, `internal` 은 내부 셋업이다
+- `inRepos:`: 시작한 곳이 `repos/{이름}/` 안일 때만 나온다
+- `NONE`: 문서를 쓰지 않고 "product 폴더가 없습니다. `/product:setup` 을 먼저 부르세요" 한 줄을 남긴다. 경로를 받은 갈래는 예외다(「폴더 고르기」)
+- `BAD_SETTINGS {파일} {값}`: 문서를 쓰지 않고 "`{파일}` 의 `productDirName` 은 폴더 이름 하나만 쓸 수 있습니다" 와 지금 값을 한 줄로 남긴다. 직접 고치지 않는다. 경로를 받은 갈래는 예외다(「폴더 고르기」)
 
 ### 기능 폴더
 
@@ -137,15 +158,13 @@ fi
 ### 폴더 고르기
 
 - 설명에 경로가 있다 → product 폴더를 찾지 않고 그 경로에 쓴다. 폴더면 그 안의 각 스킬 파일
-    - 「product 폴더 찾기」를 `--from {경로}` 로 실행해 `mode` 만 읽는다. `mode` 가 `null` 이면 외부 셋업으로 본다
-    - `EXIT 4` 면 JSON `reason` 한 줄을 남기고 외부 셋업으로 보고 그 경로에 쓴다. 경로를 주는 것은 product 폴더 찾기가 틀릴 때 쓰는 비상 탈출구라서다. `NO_CLI`·`EXIT 5` 면 쓰지 않는다
-    - `inRepos` 가 리포 이름이면 쓰기 전에 "{경로}는 실제 리포 `repos/{inRepos}/` 안이라 리포지토리 관리자에게 보일 수 있습니다" 한 줄을 남기고 그대로 쓴다
+    - 「product 폴더 찾기」를 그 경로에서 시작해 `mode` 와 `inRepos` 만 읽는다. `NONE`·`BAD_SETTINGS` 여도 멈추지 않고, 외부 셋업으로 보고 그 경로에 쓴다. 경로를 주는 것은 product 폴더 찾기가 틀릴 때 쓰는 비상 탈출구라서다
+    - `inRepos` 가 나왔으면 쓰기 전에 "{경로}는 실제 리포 `repos/{inRepos}/` 안이라 리포지토리 관리자에게 보일 수 있습니다" 한 줄을 남기고 그대로 쓴다
 - 없으면
     - `product:draft`·`product:quick` → `{productDir}/features/` 아래에 새 기능 폴더를 만든다. 둘 다 한 기능의 첫 문서를 쓰기 때문이다. `features/` 가 없으면 함께 만든다
     - `product:as-is` → `features/` 가 아니라 `{productDir}/as-is/` 아래에 새 조사 폴더를 만든다. 폴더 이름 규칙은 「기능 폴더」와 같다. 만들 기능이 아니라 지금 기능을 적은 문서라서 기능 폴더와 섞지 않는다 (`references/as-is.md`)
     - `product:persona-review`·`product:design`·`product:flow`·`product:brief`·`product:task`·`product:bdd` → `{productDir}/features/` 의 폴더를 최대 4개로 `AskUserQuestion` 한 번에 보여 주고 고르게 한다. 아래 명령의 순서대로 보여 주고, 첫 옵션이 가장 최근 폴더다
         - 폴더가 하나도 없으면 쓰지 않고 "`/product:draft` 를 먼저 실행하세요" 한 줄을 남긴다
-    - `legacyDir` 가 `null` 이 아니면 고르게 할 때(폴더가 없다는 줄을 남길 때도) "예전 기능은 `{legacyDir}` 에 있습니다. 경로를 주면 이어 씁니다" 한 줄을 함께 남긴다. 예전 보관 폴더 안의 파일은 옮기거나 지우지 않는다
 
 ```bash
 d=$(find "{productDir}/features" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -exec basename {} \; 2>/dev/null)

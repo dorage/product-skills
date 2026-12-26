@@ -1,6 +1,6 @@
 // product-skills 가 내놓는 것을 한 번에 최신으로 올린다.
 //
-//   npx tsx scripts/update.ts            마켓플레이스 → 플러그인(스킬 포함) → product CLI 순서로 올린다
+//   npx tsx scripts/update.ts            마켓플레이스 → 플러그인(스킬 포함) 순서로 올린다
 //   npx tsx scripts/update.ts --dry-run  바꾸지 않고 무엇을 올릴지만 보여 준다
 //
 // 스킬은 플러그인 안에 들어 있어서 플러그인을 올리면 함께 올라간다.
@@ -13,8 +13,6 @@ import { join } from "node:path";
 
 const MARKETPLACE = "product-skills";
 const MARKETPLACE_REPO = "dorage/product-skills";
-const CLI_PACKAGE = "@dorage/product";
-const CLI_COMMAND = "product";
 
 const dryRun = process.argv.includes("--dry-run");
 const onWindows = process.platform === "win32";
@@ -146,37 +144,6 @@ function updatePlugins(): void {
   }
 }
 
-function updateCli(): void {
-  console.log("CLI");
-  if (!has("npm")) {
-    skip(`npm 이 없어서 ${CLI_PACKAGE} 를 건너뛴다. node 를 설치한 뒤 다시 실행한다`);
-    return;
-  }
-  const latest = run("npm", ["view", CLI_PACKAGE, "version"]);
-  if (latest.code !== 0 || !latest.out) {
-    fail(`${CLI_PACKAGE} 최신 버전을 npm 에서 읽지 못했다: ${lastLine(latest.err)}`);
-    return;
-  }
-  const want = lastLine(latest.out);
-  const before = has(CLI_COMMAND) ? run(CLI_COMMAND, ["--version"]).out : "";
-  // 버전 글자를 직접 비교하지 않고 CLI 에 묻는다. 0.10.0 이 0.9.0 보다 작게 나오기 때문이다
-  if (before && run(CLI_COMMAND, ["--version", "--expect", want]).code === 0) {
-    same(`${CLI_PACKAGE} ${before} 이미 최신`);
-    return;
-  }
-  if (dryRun) {
-    same(`${CLI_PACKAGE} ${before || "없음"} → ${want} 로 올릴 차례`);
-    return;
-  }
-  const r = run("npm", ["i", "-g", `${CLI_PACKAGE}@${want}`]);
-  if (r.code !== 0) {
-    fail(`${CLI_PACKAGE} 설치 실패: ${lastLine(r.err)}. 직접 실행: npm i -g ${CLI_PACKAGE}@${want}`);
-    return;
-  }
-  changed++;
-  ok(`${CLI_PACKAGE} ${before || "없음"} → ${run(CLI_COMMAND, ["--version"]).out || want}`);
-}
-
 function main(): void {
   if (has("claude")) {
     if (updateMarketplace()) updatePlugins();
@@ -184,7 +151,6 @@ function main(): void {
     console.log("플러그인");
     fail("claude 명령이 없어서 플러그인을 올리지 못했다");
   }
-  updateCli();
 
   console.log("");
   if (dryRun) console.log("--dry-run 이라 아무것도 바꾸지 않았다.");
