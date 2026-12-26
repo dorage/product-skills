@@ -8,7 +8,7 @@
 
 예전 이름은 `sdd` 다(0.10.0 에서 바꿈). `sdd@product-skills` 나 `sdd@dotfiles` 가 설치되어 있으면 `/plugin uninstall` 로 지운 뒤 위 명령으로 설치한다. 0.11.0 부터 문서는 `~/.sdd/` 대신 `/product:setup` 으로 셋업한 product 폴더(`.product/`)에 쌓인다. 예전 `~/.sdd/` 문서는 옮기거나 지우지 않고, 경로를 주면 이어 쓴다.
 
-0.17.0 부터 product CLI(`@dorage/product`)와 설정 파일(`.product-settings`)을 쓰지 않는다. 문서 폴더 이름은 `.product` 로 고정이다. 남아 있는 CLI 는 `npm rm -g @dorage/product` 로, 설정 파일은 그냥 지워도 된다. 설정 파일의 `productDirName` 으로 폴더 이름을 바꿔 썼으면 폴더 이름을 `.product` 로 되돌린다.
+0.17.0 부터 product CLI(`@dorage/product`)를 쓰지 않는다. 남아 있는 CLI 는 `npm rm -g @dorage/product` 로 지워도 된다. 설정 파일(`.product-settings`)은 계속 읽지만 없어도 된다. 문서 폴더 이름을 바꿀 때만 `.product` 와 같은 위치에 두고 `productDirName: {폴더 이름}` 을 적는다.
 
 - `/product:draft` — 다른 문서(회의록·기획서·wiki)에서 넘어온 내용으로 구현 전 요구사항 문서(requirements.md)
 - `/product:persona-review` — requirements.md 의 참여자마다 에이전트를 띄워 빠진 과정을 찾아 같은 문서에 보강. 참여자가 확정되면 draft 가 부른다

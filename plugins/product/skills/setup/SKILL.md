@@ -9,7 +9,7 @@ description: product 스킬이 문서를 모을 폴더(.product/)를 만들고 �
 
 `[[이름]]` 은 `${CLAUDE_PLUGIN_ROOT}/principles/{이름}.md` 를 가리킨다. 다른 폴더에서 같은 이름의 파일을 찾지 않는다.
 
-폴더 이름은 `.product` 하나로 고정이다. 다른 이름으로 만들지 않는다.
+셋업은 늘 `.product/` 를 만들고 설정 파일은 만들지 않는다. 다른 이름을 쓰려면 셋업 뒤에 폴더 이름을 바꾸고, 같은 위치의 `.product-settings` 에 `productDirName: {새 이름}` 한 줄을 적는다.
 
 절은 아래 순서로 탄다.
 
@@ -41,8 +41,8 @@ if git rev-parse --verify -q HEAD >/dev/null 2>&1; then echo "git.hasCommits: tr
 
 아래를 위에서부터 보고, 해당하는 것만 `AskUserQuestion` 으로 묻는다. 한 번에 물을 수 있는 것은 한 번에 묻는다. 결과로 이미 답이 정해진 것은 묻지 않는다.
 
-- `productDir` 가 `{here}/.product`: 묻지 않는다. 셋업하지 않고 「답하기」로 간다 (이미 셋업함)
-- `RENAMED`: 묻지 않는다. 셋업하지 않고 「답하기」로 간다. 새로 만들면 문서가 두 폴더로 갈리기 때문이다
+- `productDir` 가 `here` 바로 아래 폴더: 묻지 않는다. 셋업하지 않고 「답하기」로 간다 (이미 셋업함)
+- `BAD_SETTINGS`: 묻지 않는다. 셋업하지 않고 「답하기」로 간다. 새로 만들면 문서가 두 폴더로 갈릴 수 있기 때문이다
 - `productDir` 가 위쪽 폴더의 것: 그 경로를 보여 주고 "그래도 여기에 셋업할까요" 를 묻는다. 아니오면 셋업하지 않고 끝낸다
 - 셋업 방식: 리포지토리 외부 셋업과 리포지토리 내부 셋업 중 하나를 고르게 한다. 옵션마다 아래 「셋업 방식 옵션」의 문장을 그대로 보여 준다
 - 외부 셋업을 골랐을 때
@@ -51,7 +51,7 @@ if git rev-parse --verify -q HEAD >/dev/null 2>&1; then echo "git.hasCommits: tr
     - 리포 주소: 고를 것이 아니라서 `AskUserQuestion` 대신 채팅으로 "repos/ 아래에 더할 리포 주소를 한 줄에 하나씩 보내 주세요" 라고 묻는다. 하나 이상 받는다
 - 내부 셋업을 골랐을 때
     - `git.top` 이 `none`: 더 묻지 않는다. 리포 밖이라 내부 셋업을 할 수 없다. 외부 셋업을 권하고 끝낸다
-    - `git.top` 이 `here` 와 다름: 리포 맨 위(`git.top`)와 지금 폴더 중 어디에 `.product/` 를 만들지 묻는다. 고른 곳에 이미 `.product/` 가 있으면 셋업하지 않고 이미 셋업했다고 답한다
+    - `git.top` 이 `here` 와 다름: 리포 맨 위(`git.top`)와 지금 폴더 중 어디에 `.product/` 를 만들지 묻는다. 고른 곳에 이미 `.product/` 나 `.product-settings` 가 있으면 셋업하지 않고 이미 셋업했다고 답한다
 
 ### 셋업 방식 옵션
 
@@ -121,7 +121,7 @@ fi
     - 더한 리포마다 `앞으로 개발은 repos/{이름}/ 에서 한다` 한 줄
 - 내부 셋업 `DONE`: 첫 줄에 셋업 방식과 product 폴더 경로, 다음 줄에 커밋 7자리와 직접 칠 `git push`
 - `COMMIT_FAILED`: 이유 한 줄, `.product/` 는 남아 있다는 한 줄, 직접 칠 커밋 명령 `git add .product/.gitignore && git commit -m 'chore:product 폴더 추가' -- .product/.gitignore`
-- `RENAMED {경로}`: "product 폴더 이름은 이제 `.product` 만 씁니다. `{경로}` 의 이름을 `.product` 로 바꾸세요" 한 줄
+- `BAD_SETTINGS {파일} {값}`: "`{파일}` 의 `productDirName` 은 폴더 이름 하나만 쓸 수 있습니다" 와 지금 값을 한 줄로
 - `FAILED` 또는 「질문」에서 끝냈을 때: 무엇 때문에 멈췄는지 한 줄
 
 ### 윤문 도구 결과
