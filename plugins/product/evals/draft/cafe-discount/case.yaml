@@ -31,7 +31,7 @@ graders:
   - type: regex
     name: regex-header-line
     target: {source: file, path: out/requirements.md}
-    pattern: '^# .+\n\n\d{4}-\d{2}-\d{2} · @.+ · 윤문 (안 함|\S+ \d+(\.\d+)+\S*)\n'
+    pattern: '^(---\n완료: (true|false)\n---\n\n)?# .+\n\n\d{4}-\d{2}-\d{2} · @.+ · 윤문 (안 함|\S+ \d+(\.\d+)+\S*)\n'
     match: contains
   - type: regex
     name: regex-ears-has-marker

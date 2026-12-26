@@ -197,6 +197,7 @@ d=$(find "{productDir}/features" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -e
 {작성일자} · @{저자} · 윤문 {도구 이름} {버전}
 ```
 
+- `product:draft` 가 쓴 문서는 제목 앞에 `완료` frontmatter 가 있다 (`references/watch.md` 「완료 표시」). 문서를 고칠 때 그 자리에 그대로 둔다
 - 자리: 제목 줄에서 빈 줄 하나를 띄운 다음 줄. 단계 문서가 정한 기준 줄(기준 코드, 입력 경로 같은 것)은 이 줄에서 빈 줄 하나를 띄우고 그 아래에 둔다
 - `{작성일자}`: 문서를 처음 쓴 날. `YYYY-MM-DD` 로 쓰고, 고쳐 써도 바꾸지 않는다
 - `{저자}`: 그 문서를 쓰게 한 사람. 마스터가 설명에 이름을 주었으면 그 이름, 아니면 `git config user.name` 의 결과, 결과가 비면 컴퓨터 계정 이름(`whoami`)

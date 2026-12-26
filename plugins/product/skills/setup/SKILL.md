@@ -16,6 +16,7 @@ description: product 스킬이 문서를 모을 폴더(.product/)를 만들고 �
 - 「윤문 도구」: 늘 실행한다
 - 「질문」: 지금 폴더를 살펴보고 필요한 것만 묻는다
 - 「셋업 실행」: 고른 셋업의 명령을 실행한다
+- 「자동 진행」: 이미 셋업한 폴더여도 실행한다
 - 「답하기」: 결과를 알린다
 
 ## 윤문 도구
@@ -107,13 +108,21 @@ fi
 - **MUST NOT** 훅이나 서명을 건너뛰는 옵션(`--no-verify` 등) 사용. 리포 규칙을 어긴 커밋이 남는다
 - **MUST NOT** push. 다른 사람에게 보이는 일은 사용자가 정한다
 
+## 자동 진행
+
+요구사항 문서를 `완료: true` 로 바꾸면 설계까지 이어지게 하는 프로그램이다. 하는 일은 `${CLAUDE_PLUGIN_ROOT}/references/watch.md` 에 있다.
+
+- `node "${CLAUDE_PLUGIN_ROOT}/scripts/watch.mts" status` 를 실행한다. 첫 줄이 `INSTALLED` 거나 macOS 가 아니면 묻지 않고 넘어간다
+- `NOT_INSTALLED` 면 `AskUserQuestion` 으로 설치할지 묻는다. "10초마다 도는 작은 프로그램을 이 컴퓨터에 설치합니다. 요구사항 문서를 완료로 바꾸면 새 Claude 세션이 자동으로 떠서 사용량을 씁니다." 를 그대로 보여 준다
+- 설치한다고 답했을 때만 같은 파일을 `install` 로 실행한다
+
 ## 답하기
 
 「윤문 도구」 결과를 맨 끝에 붙인다. 아래 「윤문 도구 결과」를 따른다.
 
 ### 셋업 결과
 
-- 이미 셋업함: 한 줄로 답한다. 예: `이미 셋업했습니다: 리포지토리 내부 셋업, ~/work/shop/.product/`. 셋업 방식은 `mode` 다. 윤문 도구가 `TOOL_EXISTS` 면 이 한 줄만 답한다
+- 이미 셋업함: 한 줄로 답한다. 예: `이미 셋업했습니다: 리포지토리 내부 셋업, ~/work/shop/.product/`. 셋업 방식은 `mode` 다. 윤문 도구가 `TOOL_EXISTS` 이고 자동 진행을 새로 설치하지 않았으면 이 한 줄만 답한다
 - 외부 셋업 `DONE`
     - 첫 줄: 셋업 방식과 product 폴더 경로. 예: `리포지토리 외부 셋업을 마쳤습니다: ~/work/cafe/.product/`
     - 더한 리포(`added`)를 한 줄로. 건너뛴 리포(`skipped`)는 주소와 이유, 다시 칠 명령 `git submodule add {주소} repos/{이름}` 을 한 줄씩
@@ -123,6 +132,11 @@ fi
 - `COMMIT_FAILED`: 이유 한 줄, `.product/` 는 남아 있다는 한 줄, 직접 칠 커밋 명령 `git add .product/.gitignore && git commit -m 'chore:product 폴더 추가' -- .product/.gitignore`
 - `BAD_SETTINGS {파일} {값}`: "`{파일}` 의 `productDirName` 은 폴더 이름 하나만 쓸 수 있습니다" 와 지금 값을 한 줄로
 - `FAILED` 또는 「질문」에서 끝냈을 때: 무엇 때문에 멈췄는지 한 줄
+
+### 자동 진행 결과
+
+- `INSTALLED`: "자동 진행을 켰습니다" 와 끄는 명령(`watch.mts` 의 실제 경로를 채운 `uninstall`)을 한 줄로
+- `UNSUPPORTED`·`FAILED`: 이유 한 줄. 셋업은 그대로 쓸 수 있고, 설계는 `/product:design` 으로 직접 시작한다
 
 ### 윤문 도구 결과
 
