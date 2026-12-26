@@ -24,7 +24,7 @@
 
 ## 최신으로 올리기
 
-마켓플레이스 목록, 설치한 플러그인(스킬 포함), product CLI(`@dorage/product`)를 명령 하나로 최신으로 올린다. 올린 뒤 새 세션을 열어야 적용된다.
+마켓플레이스 목록, 설치한 플러그인(스킬 포함)을 명령 하나로 최신으로 올린다. 올린 뒤 새 세션을 열어야 적용된다.
 
 ```
 curl -fsSL https://raw.githubusercontent.com/dorage/product-skills/main/scripts/update.ts -o /tmp/product-skills-update.ts && npx -y tsx /tmp/product-skills-update.ts
@@ -42,7 +42,7 @@ product-skills/
 ├── .claude-plugin/marketplace.json   ← 플러그인 목록
 ├── PRINCIPLE.md                      ← 이 리포를 고칠 때 지키는 규칙 목록
 ├── principles/                       ← 그 규칙의 내용
-├── scripts/update.ts                 ← 플러그인·스킬·CLI 를 한 번에 올리는 스크립트
+├── scripts/update.ts                 ← 플러그인·스킬을 한 번에 올리는 스크립트
 └── plugins/
     ├── shared/                       ← 여러 플러그인이 함께 쓰는 파일
     └── {플러그인}/

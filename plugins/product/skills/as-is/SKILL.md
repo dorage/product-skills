@@ -24,7 +24,7 @@ description: 이미 있는 기능이 지금 어떻게 동작하는지 코드를 
 
 ## 저장 경로 정하기
 
-- spec-format 「product 폴더 찾기」의 명령을 실행해 `productDir`·`mode` 를 얻는다. `EXIT` 가 0 이 아니면 그 갈래의 한 줄을 남기고 멈춘다
+- spec-format 「product 폴더 찾기」의 명령을 실행해 `productDir`·`mode` 를 얻는다. `NONE`·`RENAMED` 면 그 갈래의 한 줄을 남기고 멈춘다
 - 경로는 `{productDir}/as-is/{yymmdd}_{as_is_summary}/requirements.md` 다 (as-is.md 맨 위). 이름이 겹치면 `-2`, `-3` 을 붙인다
 - 「입력 받기」에서 저장 경로를 받았으면 그 경로에 쓴다 (spec-format 「폴더 고르기」)
 - 쓰기 전에 채팅에 "{경로}에 씁니다" 한 줄을 남긴다
