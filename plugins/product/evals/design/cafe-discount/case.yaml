@@ -80,6 +80,12 @@ graders:
     flags: m
     match: not_contains
   - type: regex
+    name: regex-no-table-usage-columns
+    target: {source: file, path: out/design.md}
+    pattern: '^\|.*(쓰는|읽는) 컴포넌트'
+    flags: m
+    match: not_contains
+  - type: regex
     name: regex-request-flow-section
     target: {source: file, path: out/design.md}
     pattern: '^## 요청 흐름'

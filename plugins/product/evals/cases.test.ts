@@ -164,6 +164,7 @@ test("design 규칙이 뺀 층을 알리지 않거나 빈 그림 절을 남긴 �
   assert.ok(!check(by("regex-omitted-layers-line"), text.replace(/^- 그림을 뺀 층:.*\n/m, "")));
   assert.ok(!check(by("regex-no-empty-diagram-section"), text + "\n## 인프라 구성\n\n해당 없음 — 서버가 그대로다\n"));
   assert.ok(!check(by("regex-no-old-diagram-sections"), text + "\n## 시스템 아키텍처\n"));
+  assert.ok(!check(by("regex-no-table-usage-columns"), text + "\n| 테이블 | 쓰는 컴포넌트 |\n"));
   assert.ok(!check(by("regex-request-flow-section"), text.replace("## 요청 흐름", "## 흐름")));
 });
 
