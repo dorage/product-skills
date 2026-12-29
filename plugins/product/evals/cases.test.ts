@@ -157,6 +157,16 @@ test("design 규칙이 -> 없는 결정 제목과 6번째 결정을 잡는다", 
   assert.ok(!check(max, "- *S6. 캐시를 쓴다* ->"));
 });
 
+test("design 규칙이 뺀 층을 알리지 않거나 빈 그림 절을 남긴 문서를 잡는다", () => {
+  const gs = graderSet("design");
+  const text = golden("design.md");
+  const by = (name: string) => gs.find((g) => g.name === name)!;
+  assert.ok(!check(by("regex-omitted-layers-line"), text.replace(/^- 그림을 뺀 층:.*\n/m, "")));
+  assert.ok(!check(by("regex-no-empty-diagram-section"), text + "\n## 인프라 구성\n\n해당 없음 — 서버가 그대로다\n"));
+  assert.ok(!check(by("regex-no-old-diagram-sections"), text + "\n## 시스템 아키텍처\n"));
+  assert.ok(!check(by("regex-request-flow-section"), text.replace("## 요청 흐름", "## 흐름")));
+});
+
 test("brief 의 줄 수 규칙이 골든 요구사항 문서의 번호 줄·헤딩 수와 같다", () => {
   // brief 는 「참여자별 검토 기록」 절을 옮기지 않는다 (references/brief-format.md 「변환 원칙」)
   const text = golden("requirements.md").replace(/\n+## 참여자별 검토 기록\n[\s\S]*$/, "\n");

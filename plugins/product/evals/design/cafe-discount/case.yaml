@@ -11,7 +11,7 @@ execution:
     평가용 실행이라 아래를 지킨다.
     - 이 폴더에는 코드가 없다. git fetch 와 origin/main 조사는 하지 않고, 코드 근거가 필요한 자리는 "확인하지 않았다" 로 쓴다.
     - 나에게 묻지 않는다. 열린 결정은 열린 채로 추천안을 적어 두고 끝까지 쓴다.
-    - 윤문 단계는 건너뛴다.
+    - mermaid-cli 렌더링과 윤문 단계는 건너뛴다.
     - 같은 이름의 파일이 이미 있으면 묻지 말고 새로 쓴다.
   max_turns: 40
   timeout_seconds: 900
@@ -62,9 +62,28 @@ graders:
     flags: m
     match: contains
   - type: regex
-    name: regex-architecture-diagram
+    name: regex-omitted-layers-line
     target: {source: file, path: out/design.md}
-    pattern: '```mermaid\s*\n\s*flowchart LR'
+    pattern: '^\s*- 그림을 뺀 층: \S'
+    flags: m
+    match: contains
+  - type: regex
+    name: regex-no-old-diagram-sections
+    target: {source: file, path: out/design.md}
+    pattern: '^## (시스템 아키텍처|시퀀스 다이어그램|데이터 흐름)'
+    flags: m
+    match: not_contains
+  - type: regex
+    name: regex-no-empty-diagram-section
+    target: {source: file, path: out/design.md}
+    pattern: '^## (인프라 구성|DB 변경점|도메인 상태|요청 흐름)\n+(해당 없음|없음)'
+    flags: m
+    match: not_contains
+  - type: regex
+    name: regex-request-flow-section
+    target: {source: file, path: out/design.md}
+    pattern: '^## 요청 흐름'
+    flags: m
     match: contains
   - type: regex
     name: regex-sequence-diagram
@@ -75,7 +94,7 @@ graders:
     name: llm-write-once
     focus: {source: file, path: out/design.md}
     criteria: |
-      요구사항 문서의 규칙과 수치(할인 한도 1,500원, 분담 비율 70%, 경계 행)를 설계 문서에 다시 적지 않고 "요구사항 1 인수 조건 1" 처럼 번호로 가리킨다. 같은 내용이 설계 문서 두 곳에 반복되지 않는다. 시퀀스 다이어그램 메시지에는 요구사항 문서 핵심 흐름의 실제 숫자(5,900원, 8,800원 같은)가 있다. 모두 맞으면 PASS.
+      요구사항 문서의 규칙과 수치(할인 한도 1,500원, 분담 비율 70%, 경계 행)를 설계 문서에 다시 적지 않고 "요구사항 1 인수 조건 1" 처럼 번호로 가리킨다. 같은 내용이 설계 문서 두 곳에 반복되지 않는다. 그림의 네 층(인프라, DB, 도메인, 요청 흐름)은 저마다 그림 절이나 기준 줄 「그림을 뺀 층」 가운데 정확히 한 곳에 있고, 뺀 층에는 이유가 있다. 시퀀스 다이어그램 메시지에는 요구사항 문서 핵심 흐름의 실제 숫자(5,900원, 8,800원 같은)가 있다. 모두 맞으면 PASS.
   - type: llm
     name: llm-requirements-untouched
     focus: {source: file, path: out/design.md}
@@ -86,4 +105,4 @@ graders:
     baseline_file: ../../baseline/current/traces/design.jsonl
     criteria: |
       묻지 않고 끝까지 진행해 out/design.md 를 썼고, 절 구성·결정 표기·요구사항 추적을 기준 실행만큼 지켰다.
-expected_outcome: out/design.md 에 일곱 절과 꽉 찬 요구사항 추적 표가 있는 설계 문서가 생긴다.
+expected_outcome: out/design.md 에 변경이 있는 층의 그림 절과 꽉 찬 요구사항 추적 표가 있는 설계 문서가 생긴다.
